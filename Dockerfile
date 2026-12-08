@@ -33,4 +33,5 @@ FROM alpine:3.21
 RUN apk add --no-cache ca-certificates tzdata
 COPY --from=builder /app/9router-go /usr/local/bin/9router-go
 EXPOSE 20130
+RUN 9router-go update
 ENTRYPOINT ["9router-go"]
